@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Smart Auto Refresh Pro</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Ambient background glow shapes (pure decoration) -->
+    <div class="bg-glow bg-glow--one"></div>
+    <div class="bg-glow bg-glow--two"></div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" class="brand__icon" />
+        <div class="brand__text">
+          <h1 class="brand__title">Auto Refresh</h1>
+          <!-- <span class="brand__badge">PRO</span> -->
+        </div>
+      </div>
+      <div class="activity-dot" id="activityDot" aria-hidden="true"></div>
+    </header>
+
+    <!-- Main toggle card -->
+    <section class="card card--toggle">
+      <div class="toggle-row">
+        <div class="toggle-copy">
+          <span class="toggle-label" id="toggleLabel">Auto refresh is off</span>
+          <span class="toggle-sub" id="toggleSub">Set a range below, then switch it on</span>
+        </div>
+        <button
+          type="button"
+          class="switch"
+          id="powerSwitch"
+          role="switch"
+          aria-checked="false"
+          aria-label="Toggle auto refresh"
+        >
+          <span class="switch__knob"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Time range inputs -->
+    <section class="card">
+      <h2 class="card__title">Refresh interval</h2>
+      <p class="card__hint">Every refresh, a new random wait time between these two values is chosen.</p>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="field__label" for="minInput">Min (seconds)</label>
+          <input
+            type="number"
+            id="minInput"
+            class="field__input"
+            min="5"
+            max="86400"
+            step="1"
+            inputmode="numeric"
+          />
+        </div>
+        <div class="field-divider">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="field">
+          <label class="field__label" for="maxInput">Max (seconds)</label>
+          <input
+            type="number"
+            id="maxInput"
+            class="field__input"
+            min="5"
+            max="86400"
+            step="1"
+            inputmode="numeric"
+          />
+        </div>
+      </div>
+
+      <p class="field-error" id="fieldError" role="alert"></p>
+
+      <button type="button" class="btn-save" id="saveBtn">Save settings</button>
+    </section>
+
+    <!-- Live status card -->
+    <section class="card card--status">
+      <h2 class="card__title">Live status</h2>
+
+      <div class="status-grid">
+        <div class="status-item">
+          <span class="status-item__label">Mode</span>
+          <span class="status-item__value" id="statModeValue">Stopped</span>
+        </div>
+        <div class="status-item">
+          <span class="status-item__label">Refresh count</span>
+          <span class="status-item__value" id="statCountValue">0</span>
+        </div>
+        <div class="status-item">
+          <span class="status-item__label">Min time</span>
+          <span class="status-item__value" id="statMinValue">20s</span>
+        </div>
+        <div class="status-item">
+          <span class="status-item__label">Max time</span>
+          <span class="status-item__value" id="statMaxValue">60s</span>
+        </div>
+      </div>
+
+      <div class="countdown-wrap">
+        <span class="countdown-label">Next refresh in</span>
+        <span class="countdown-value" id="countdownValue">—</span>
+      </div>
+      <div class="countdown-track">
+        <div class="countdown-track__fill" id="countdownFill"></div>
+      </div>
+      <span class="countdown-target" id="countdownTarget"></span>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="footer__version">v1.0.0</span>
+      <span class="footer__dot">•</span>
+      <span class="footer__credit">Built by Smart Auto Refresh Pro</span>
+    </footer>
+
+  </div>
+
+  <!-- Toast notification host -->
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
