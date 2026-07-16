@@ -1,4 +1,4 @@
-# Smart Auto Refresh Pro
+# Auto Refresh
 
 A premium Chrome extension (Manifest V3) that automatically refreshes the
 active tab on a **randomized** interval you control, with a glassmorphism
